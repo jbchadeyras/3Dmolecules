@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Molécules 3D</title>
+    <link rel="stylesheet" href="./style.css?v=10" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="viewer-panel" aria-label="Visualisation 3D">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Chimie - Première scientifique</p>
+            <h1>Molécules 3D</h1>
+          </div>
+          <div class="tool-strip" aria-label="Outils de visualisation">
+            <button id="toggle-spin" class="icon-button active" type="button" title="Activer ou désactiver la rotation automatique" aria-pressed="true">
+              ↻
+            </button>
+            <button id="toggle-labels" class="icon-button active" type="button" title="Afficher ou masquer les symboles des atomes" aria-pressed="true">
+              C
+            </button>
+            <button id="toggle-pan" class="icon-button" type="button" title="Déplacer la molécule à la souris ou au doigt" aria-pressed="false">
+              ✥
+            </button>
+            <button id="reset-camera" class="icon-button" type="button" title="Réinitialiser la caméra">
+              ⌂
+            </button>
+          </div>
+        </header>
+        <div id="scene-container" class="scene-container"></div>
+        <div id="atom-tooltip" class="atom-tooltip" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="info-panel" aria-label="Informations pédagogiques">
+        <label class="field-label" for="family-select">Famille</label>
+        <select id="family-select" class="select-control"></select>
+
+        <label class="field-label" for="molecule-select">Molécule</label>
+        <select id="molecule-select" class="select-control"></select>
+        <p id="library-count" class="library-count"></p>
+
+        <form id="formula-search-form" class="formula-search">
+          <label class="field-label" for="formula-input">Recherche libre</label>
+          <div class="search-row">
+            <input id="formula-input" class="text-control" type="text" placeholder="Nom ou formule : glucose, H2O, C6H12O6" autocomplete="off" />
+            <button class="search-button" type="submit">Chercher</button>
+          </div>
+          <div id="formula-results" class="formula-results" aria-live="polite"></div>
+        </form>
+
+        <label class="field-label" for="representation-select">Représentation</label>
+        <select id="representation-select" class="select-control">
+          <option value="ball-stick">Éclatée</option>
+          <option value="space-fill">Compacte</option>
+        </select>
+
+        <label class="field-label" for="polarity-select">Polarité</label>
+        <select id="polarity-select" class="select-control">
+          <option value="none">Masquée</option>
+          <option value="bonds">Polarisation des liaisons</option>
+          <option value="electronegativity">Électronégativité des atomes</option>
+          <option value="both">Liaisons + électronégativité</option>
+        </select>
+
+        <section class="summary-block">
+          <p id="molecule-family" class="family-pill"></p>
+          <h2 id="molecule-name"></h2>
+          <dl class="formula-grid">
+            <div>
+              <dt>Formule brute</dt>
+              <dd id="molecule-formula"></dd>
+            </div>
+            <div>
+              <dt>Formule semi-développée</dt>
+              <dd id="molecule-semi"></dd>
+            </div>
+            <div class="lewis-card">
+              <dt>Formule de Lewis classique</dt>
+              <dd id="molecule-lewis" class="lewis-formula"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="polarity-panel" class="polarity-block">
+          <h3>Polarité</h3>
+          <p id="polarity-summary"></p>
+          <ul id="polarity-list"></ul>
+          <div id="electronegativity-table" class="electronegativity-table"></div>
+        </section>
+
+        <section class="lesson-block">
+          <h3>À retenir</h3>
+          <ul id="lesson-points"></ul>
+        </section>
+
+        <section class="legend-block">
+          <h3>Couleurs des atomes</h3>
+          <div class="legend-row"><span class="swatch carbon"></span>Carbone</div>
+          <div class="legend-row"><span class="swatch hydrogen"></span>Hydrogène</div>
+          <div class="legend-row"><span class="swatch oxygen"></span>Oxygène</div>
+          <div class="legend-row"><span class="swatch nitrogen"></span>Azote</div>
+          <div class="legend-row"><span class="swatch sulfur"></span>Soufre</div>
+          <div class="legend-row"><span class="swatch chlorine"></span>Chlore</div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js?v=10"></script>
+  </body>
+</html>
